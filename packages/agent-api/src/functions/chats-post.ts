@@ -72,7 +72,7 @@ export async function postChats(request: HttpRequest, context: InvocationContext
       configuration: { baseURL: azureOpenAiEndpoint },
       modelName: process.env.AZURE_OPENAI_MODEL ?? 'gpt-5-mini',
       streaming: true,
-      useResponsesApi: true,
+      // useResponsesApi: true,
       apiKey: getAzureOpenAiTokenProvider(),
     });
 
@@ -164,7 +164,7 @@ function getAzureOpenAiTokenProvider() {
 // Transform the response chunks into a JSON stream
 async function* createJsonStream(chunks: AsyncIterable<StreamEvent>) {
   for await (const chunk of chunks) {
-    console.log({ chunk });
+    // console.log({ chunk });
     const { data } = chunk;
     let responseChunk: AIChatCompletionDelta | undefined;
 
